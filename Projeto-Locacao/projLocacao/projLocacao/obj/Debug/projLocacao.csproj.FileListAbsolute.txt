@@ -1,0 +1,7 @@
+C:\Users\guilh\Downloads\Projeto-Locacao\projLocacao\projLocacao\bin\Debug\projLocacao.exe.config
+C:\Users\guilh\Downloads\Projeto-Locacao\projLocacao\projLocacao\bin\Debug\projLocacao.exe
+C:\Users\guilh\Downloads\Projeto-Locacao\projLocacao\projLocacao\bin\Debug\projLocacao.pdb
+C:\Users\guilh\Downloads\Projeto-Locacao\projLocacao\projLocacao\obj\Debug\projLocacao.csproj.AssemblyReference.cache
+C:\Users\guilh\Downloads\Projeto-Locacao\projLocacao\projLocacao\obj\Debug\projLocacao.csproj.CoreCompileInputs.cache
+C:\Users\guilh\Downloads\Projeto-Locacao\projLocacao\projLocacao\obj\Debug\projLocacao.exe
+C:\Users\guilh\Downloads\Projeto-Locacao\projLocacao\projLocacao\obj\Debug\projLocacao.pdb

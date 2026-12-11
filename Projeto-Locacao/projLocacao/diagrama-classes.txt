@@ -1,0 +1,120 @@
+PROJETO 12 - LOCACAO (FINAL) - DIAGRAMA DE CLASSES
+
++------------------------------------------+
+| Item                                     |
++------------------------------------------+
+| - patrimonio: int                        |
+| - avariado: bool                         |
+| - tipo: TipoEquipamento                  |
++------------------------------------------+
+| + Item(int patrimonio, bool avariado)    |
+| + ToString(): string                     |
+| + Equals(object obj): bool               |
+|    -> comparar pelo patrimônio           |
++------------------------------------------+
+
++-----------------------------------------------------+
+| TipoEquipamento                                     |
++-----------------------------------------------------+
+| - id: int                                           |
+| - descricao: string                                 |
+| - valorDiaria: double                               |
+| - itens: List<Item>                                 |
+|    -> todos os itens cadastrados do tipo            |
+| - disponiveis: Queue<Item>                          |
+|    -> fila de disponibilidade (rodízio)             |
++-----------------------------------------------------+
+| + TipoEquipamento(int id, string descricao,         |
+|                   double valorDiaria)               |
+| + adicionarItem(Item item): bool                    |
+|    -> cadastra o item; se não estiver avariado,     |
+|       entra no fim da fila de disponibilidade       |
+| + qtdeDisponivel(): int                             |
+| + retirar(): Item                                   |
+|    -> Dequeue: primeiro item da fila (ou null)      |
+| + devolver(Item item): void                         |
+|    -> Enqueue: item sem avaria volta para o FIM     |
+|       da fila; item avariado não volta              |
+| + situacaoDoItem(Item item): string                 |
+|    -> posição na fila, locado ou avariado           |
+| + Equals(object obj): bool  (pelo id)               |
++-----------------------------------------------------+
+
++----------------------------------------------+
+| ItemSolicitado                               |
++----------------------------------------------+
+| - tipo: TipoEquipamento                      |
+| - qtde: int                                  |
++----------------------------------------------+
+| + ItemSolicitado(TipoEquipamento tipo,       |
+|                  int qtde)                   |
+| + subtotalDiario(): double                   |
+|    -> valorDiaria do tipo x qtde             |
++----------------------------------------------+
+
++---------------------------------------------------------+
+| Contrato                                                |
++---------------------------------------------------------+
+| - numero: int                                           |
+| - cliente: string                                       |
+| - dtSaida: DateTime                                     |
+| - dtRetorno: DateTime                                   |
+| - solicitados: List<ItemSolicitado>                     |
+| - liberados: Stack<Item>                                |
+|    -> pilha dos itens retirados pelo cliente            |
+| - liberado: bool                                        |
++---------------------------------------------------------+
+| + Contrato(int numero, string cliente,                  |
+|            DateTime dtSaida, DateTime dtRetorno)        |
+| + adicionarSolicitacao(TipoEquipamento tipo,            |
+|                        int qtde): void                  |
+| + dias(): int                                           |
+|    -> diárias entre saída e retorno (mínimo 1)          |
+| + calcularValor(): double                               |
+|    -> dias x soma(valorDiaria x qtde)                   |
+| + estoqueSuficiente(): bool                             |
+| + liberar(): bool                                       |
+|    -> se há estoque de todos os tipos, retira os        |
+|       itens da fila de cada tipo e os empilha           |
+|       (Push); senão não libera nada                     |
+| + qtdeLiberados(): int                                  |
+| + itensLiberados(): Item[]                              |
+| + proximoDevolucao(): Item  (Peek)                      |
+| + devolverItem(bool avariado): Item                     |
+|    -> Pop; registra a avaria, se houver, e devolve      |
+|       o item ao tipo (fim da fila)                      |
+| + Equals(object obj): bool  (pelo número)               |
++---------------------------------------------------------+
+
++---------------------------------------------------------+
+| Locadora                                                |
++---------------------------------------------------------+
+| - tipos: List<TipoEquipamento>                          |
+| - contratos: List<Contrato>                             |
+| - proxTipo: int                                         |
+| - proxContrato: int                                     |
++---------------------------------------------------------+
+| + cadastrarTipo(string descricao,                       |
+|                 double valorDiaria): TipoEquipamento    |
+| + pesquisarTipo(TipoEquipamento t): TipoEquipamento     |
+| + cadastrarItem(TipoEquipamento tipo, Item item): bool  |
+|    -> patrimônio único em toda a empresa                |
+| + pesquisarItem(Item item): Item                        |
+| + registrarContrato(Contrato c): bool                   |
+|    -> numera sequencialmente; exige 1+ equipamento      |
+|       solicitado e retorno não anterior à saída         |
+| + pesquisarContrato(Contrato c): Contrato               |
+| + contratosLiberados(): List<Contrato>                  |
+| + removerContrato(Contrato c): bool                     |
+|    -> só contrato liberado e sem itens a devolver       |
++---------------------------------------------------------+
+
+RELACIONAMENTOS
+Locadora 1 <>----- 0..* TipoEquipamento
+Locadora 1 <>----- 0..* Contrato
+TipoEquipamento 1 <>----- 0..* Item       (itens: List<Item>)
+TipoEquipamento 1 <>----- 0..* Item       (disponiveis: Queue<Item>, fila de rodízio)
+Contrato 1 <>----- 1..* ItemSolicitado    (tipos e quantidades pedidos)
+Contrato 1 <>----- 0..* Item              (liberados: Stack<Item>, pilha)
+ItemSolicitado * -----> 1 TipoEquipamento
+Item * -----> 1 TipoEquipamento
